@@ -251,6 +251,7 @@ exports.getcheckout=(req,res,next)=>{
       res.render('shop/checkout', {
           pagetitle: 'Checkout',
           path: '/checkout',
+          stripePublishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
           products: products,
           isAuthenticated: req.session.isLoggedIn,
           totalSum: total

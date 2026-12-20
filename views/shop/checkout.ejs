@@ -21,7 +21,7 @@
             <form action="/order" method="POST">
                 <script
                   src="https://checkout.stripe.com/checkout.js" class="stripe-button"
-                  data-key="pk_test_tLdmP06wdjtZhFEQVBXupECD00n5VPVlQk"
+                  data-key="<%= stripePublishableKey %>"
                   data-amount="<%= totalSum * 100 %>"
                   data-name="Your Order"
                   data-description="All the items you ordewred"
