@@ -1,46 +1,64 @@
 # node-application
-A complete Node JS application using Express, EJS, MongoDB.
 
-# Getting Start
+An online shop built with Node.js, Express, EJS and MongoDB. Pages are rendered on the server, and users can both sell and buy products.
 
-- To get the Node server running locally:
+## Features
 
-    npm init :  set up a new or existing npm package
-- After initializing the npm package we intall the following 
+- Sign up, log in and log out, with sessions stored in MongoDB
+- Password reset request by email through SendGrid
+- Add, edit and delete your own products, with image upload
+- Product list with pagination and product detail pages
+- Cart, checkout with Stripe, and order history
+- PDF invoice for each order
+- Form validation, CSRF protection, security headers, compression and request logging
 
-    express, mongoose, mongoDB, nodemon, express-session, express-validator, helmet, multer, compression, pdfkit, ejs, csurf, connect-flash, bcryptjs, morgan, nodemailer, nodemailer-sendgrid-transport
-We install them by using the following command 
+## Built with
 
-  ```npm install --save  express mongoose mongoDB nodemon express-session express-validator helmet multer compression pdfkit ejs csurf connect-flash, bcryptjs morgan nodemailer nodemailer-sendgrid-transport```
+- Express, EJS, Mongoose
+- express-session, connect-mongodb-session, connect-flash, bcryptjs, csurf, express-validator, helmet
+- Multer, PDFKit, Stripe, Nodemailer with the SendGrid transport
+- compression, morgan, nodemon
 
-- Install MongoDB Community Edition and MongoDB Compass.
+## Project structure
 
-# nodemon.js
+- `app.js`: entry point. Sets up Express, the sessions and the MongoDB connection
+- `routes/`: shop, admin and authentication routes
+- `controller/`: request handlers
+- `models/`: Mongoose schemas for users, products and orders
+- `views/`: EJS pages
+- `public/`: CSS and browser JavaScript
+- `middleware/isAuth.js`: checks that the user is logged in
+- `util/`: path and file deletion helpers
+- `data/invoices/`: generated invoices
+- `images/`: uploaded product images
 
-First create a cluster in MongoDb and then create a user after creating a user copy the following thing from cluter and write them in nodemon.js file:
+## Getting started
 
-  - MONGO_USER : MongoDB user name,
-  - MONGO_PASSWORD : Password of your user,
-  - MONGO_DATABASE : Name of your Database
+1. Create a MongoDB Atlas cluster and a database user. The cluster host is hardcoded in `MONGODB_URI` in `app.js`, so replace it with your own.
+2. Fill in the environment variables below in `nodemon.json`. The file is tracked by Git, so do not commit real values.
+3. Replace the Stripe publishable key in `views/shop/checkout.ejs` and the sender address in `controller/auth.js` with your own.
+4. Install and start:
 
-Go to Stripe create a user and copy the stripe key and paste it here in same file: 
+```bash
+npm install
+npm start
+```
 
-  - MONGO_STRIPE_KEY : Stripe security key
-        
-# Run Application
+The app listens on port 8080 unless `PORT` is set. `npm run start-server` runs it without nodemon, in which case the variables have to be set in the shell.
 
-- The code is run by ```npm start```
+## Environment variables
 
+- `MONGO_USER`: MongoDB user name
+- `MONGO_PASSWORD`: password of that user
+- `MONGO_DATABASE`: database name
+- `MONGO_STRIPE_KEY`: Stripe secret key
+- `SENDGRID_API_KEY`: SendGrid API key. It is not listed in `nodemon.json` and has to be added
+- `PORT`: optional port
 
-# Application Structure
+## Status and limitations
 
-- ```app.js``` - The entry point to our application. This file defines our express server and connects it to MongoDB using mongoose. It also requires the routes and models we'll be using in the application.
-- ```routes/``` - This folder contains the route.
-- ```models/``` - This folder contains the schema definitions for our Mongoose models.
-- ```views/``` - This folder conatin all the EJS files(Pages) that are render.
-- ```controller/``` - get the requested data from the models, render the page from views and return it to the user to view in the browser.
-- ```public/``` - This folder contain all CSS files.
-- ```util/``` - This folder contain ```path.js``` file and ```file.js``` that are used to delete file.
-- ```middleware/``` - This folder check the authentication of user.
-- ```data/``` - It contain the Invoices.
-- ```images/``` - Its contain all pictures of products.
+- Learning project from 2020. It uses older library versions.
+- The session secret is hardcoded in `app.js`.
+- The last step of the password reset refers to an undefined variable, so a new password is not saved.
+- Removing a cart item calls an undefined `Cart` object after the item is removed, which leads to the error page.
+- `package.json` also lists packages the app does not use, such as Sequelize, mysql2, Pug and Handlebars.
