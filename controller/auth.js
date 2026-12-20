@@ -8,7 +8,7 @@ const sendgridtransport=require('nodemailer-sendgrid-transport');
 
 const transporter=nodemailer.createTransport(sendgridtransport({
     auth:{
-      api_key: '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'
+      api_key: process.env.SENDGRID_API_KEY
     }
   }));
 
